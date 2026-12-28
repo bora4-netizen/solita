@@ -834,6 +834,13 @@
       background: #0c4a6e;
     }
 
+    .music-status {
+      color: var(--slate-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 4px 0;
+    }
+
     .music-player-head {
       display: flex;
       align-items: center;
@@ -854,6 +861,170 @@
       height: 34px;
       font-size: 1.2rem;
       cursor: pointer;
+    }
+
+    /* Phone-first layout */
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 104px; }
+
+      .top-bar {
+        top: max(8px, env(safe-area-inset-top));
+        width: calc(100% - 20px);
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+
+      .brand-pill {
+        justify-self: start;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        border-width: 1px;
+      }
+
+      .top-bar > div:last-child {
+        grid-column: 1 / -1;
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 8px !important;
+      }
+
+      .top-bar .btn-pill {
+        min-width: 0;
+        min-height: 44px;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: clamp(0.76rem, 3.5vw, 0.9rem);
+        white-space: nowrap;
+      }
+
+      main {
+        width: 100%;
+        padding: 18px 12px 48px;
+        gap: 22px;
+      }
+
+      .hero {
+        padding: 28px 16px 24px;
+        border-width: 2px;
+        border-radius: 26px;
+      }
+
+      .hero-badge {
+        max-width: 100%;
+        padding: 6px 10px;
+        margin-bottom: 12px;
+        font-size: 0.76rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 10vw, 3.6rem);
+        line-height: 1.04;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        margin-bottom: 18px;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .hero-actions .btn-pill,
+      .section-card .btn-pill {
+        min-height: 46px;
+        justify-content: center;
+      }
+
+      .section-card {
+        padding: 26px 15px;
+        border-width: 2px;
+        border-radius: 25px;
+      }
+
+      .section-title {
+        font-size: clamp(1.45rem, 7vw, 1.9rem);
+        line-height: 1.15;
+      }
+
+      .section-sub {
+        margin-bottom: 18px;
+        font-size: 0.94rem;
+        line-height: 1.45;
+      }
+
+      .cake-stage { padding: 18px 0 6px; }
+      .cake { transform: scale(.92); transform-origin: center top; margin-bottom: -12px; }
+      .candles { gap: 18px; }
+
+      .envelope-wrap { width: 100%; }
+      .envelope {
+        width: min(340px, 100%);
+        height: 218px;
+      }
+      .env-flap {
+        border-left-width: min(170px, calc((100vw - 54px) / 2));
+        border-right-width: min(170px, calc((100vw - 54px) / 2));
+      }
+      .letter {
+        left: 10px;
+        right: 10px;
+        height: 188px;
+        padding: 14px;
+      }
+      .envelope.open .letter { transform: translateY(-96px); }
+
+      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+      .flip-card { height: 158px; }
+      .flip-face { padding: 16px; }
+
+      .wish-jar { width: 142px; height: 174px; }
+      .wish-display { padding: 14px; font-size: 0.94rem; line-height: 1.45; }
+      .wish-form { display: grid; grid-template-columns: 1fr; }
+      .wish-input { width: 100%; min-width: 0; min-height: 46px; }
+
+      .music-player {
+        top: calc(env(safe-area-inset-top, 0px) + 100px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: calc(100vh - 112px);
+        max-height: calc(100dvh - 112px);
+        overflow-y: auto;
+        padding: 10px;
+        border-radius: 18px;
+      }
+
+      .music-player video {
+        max-height: 48vh;
+        max-height: 48dvh;
+        object-fit: contain;
+      }
+
+      footer { padding: 8px 16px 24px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 360px) {
+      .top-bar .btn-pill { font-size: 0.72rem; padding-inline: 7px; }
+      .hero { padding-inline: 12px; }
+      .section-card { padding-inline: 12px; }
+      .cake { transform: scale(.84); margin-bottom: -22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -883,10 +1054,11 @@
       <span>🎵 That Should Be Me</span>
       <button class="music-close" id="music-close" type="button" aria-label="Close music player">×</button>
     </div>
-    <video id="music-video" controls playsinline preload="metadata">
-      <source src="v09044g40000d1ssbonog65rk51k2u2g.mp4" type="video/mp4" />
+    <video id="music-video" controls playsinline webkit-playsinline preload="metadata">
+      <source src="that-should-be-me-mobile.mp4" type="video/mp4" />
       Your browser does not support this video.
     </video>
+    <p class="music-status" id="music-status" aria-live="polite"></p>
   </section>
 
   <main>
@@ -1252,6 +1424,7 @@
     const musicButton = document.getElementById('music-btn');
     const musicPlayer = document.getElementById('music-player');
     const musicVideo = document.getElementById('music-video');
+    const musicStatus = document.getElementById('music-status');
 
     function closeMusicPlayer() {
       musicVideo.pause();
@@ -1263,7 +1436,16 @@
     musicButton.addEventListener('click', async () => {
       musicPlayer.hidden = false;
       musicButton.setAttribute('aria-expanded', 'true');
-      try { await musicVideo.play(); } catch (_) { /* Native controls remain available. */ }
+      try {
+        await musicVideo.play();
+        musicStatus.textContent = '';
+      } catch (_) {
+        musicStatus.textContent = 'Tap the play control on the video to start the song.';
+      }
+    });
+
+    musicVideo.addEventListener('error', () => {
+      musicStatus.textContent = 'The video file could not load. Make sure that-should-be-me-mobile.mp4 is included with the website when you publish it.';
     });
 
     document.getElementById('music-close').addEventListener('click', closeMusicPlayer);
