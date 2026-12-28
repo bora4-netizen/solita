@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="km">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>រីករាយថ្ងៃកំណើត SOLITA! 🩵✨</title>
+  <title data-i18n="pageTitle">Happy Birthday SOLITA! 🩵✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -51,21 +51,30 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    html[lang="km"] body { font-family: 'Noto Sans Khmer', 'Quicksand', sans-serif; line-height: 1.8; }
-    html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3,
-    html[lang="km"] .font-display, html[lang="km"] .brand-pill, html[lang="km"] .btn-pill {
-      font-family: 'Noto Sans Khmer', 'Fredoka', sans-serif;
-      line-height: 1.65;
+    html[lang="km"] body {
+      font-family: 'Noto Sans Khmer', 'Quicksand', sans-serif;
+      line-height: 1.8;
     }
-    html[lang="km"] .hero h1 { line-height: 1.45; }
+    html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3,
+    html[lang="km"] .font-display, html[lang="km"] .brand-pill, html[lang="km"] .btn-pill,
+    html[lang="km"] .music-player-head, html[lang="km"] .wish-input {
+      font-family: 'Noto Sans Khmer', 'Fredoka', sans-serif;
+      line-height: 1.7;
+    }
+    html[lang="km"] .hero h1 { line-height: 1.5; }
     html[lang="km"] .hero-badge,
+    html[lang="km"] .hero p,
     html[lang="km"] .section-title,
     html[lang="km"] .section-sub,
     html[lang="km"] .cake-status,
     html[lang="km"] .wish-display,
     html[lang="km"] .flip-face,
+    html[lang="km"] .flip-back,
     html[lang="km"] .letter h3,
-    html[lang="km"] .letter p { line-height: 1.8; }
+    html[lang="km"] .letter p,
+    html[lang="km"] .music-player-head,
+    html[lang="km"] .music-status { line-height: 1.8; }
+    html[lang="km"] .solita-name { font-family: 'Fredoka', 'Noto Sans Khmer', sans-serif; }
 
     /* Confetti Canvas */
     #confetti-canvas {
@@ -215,8 +224,13 @@
       grid-column: 1 / -1;
       width: 100%;
       display: grid;
-      grid-template-columns: 0.8fr 1fr 1.2fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 8px;
+    }
+
+    .lang-btn {
+      font-family: 'Fredoka', 'Noto Sans Khmer', sans-serif;
+      white-space: nowrap;
     }
 
     .btn-pill {
@@ -1130,21 +1144,22 @@
 
   <!-- Top Controls -->
   <div class="top-bar">
-    <div class="brand-pill" data-i18n="brand">🩵 ជូនចំពោះ SOLITA</div>
+    <div class="brand-pill" data-i18n="brand">🩵 For SOLITA</div>
+    <button class="btn-pill btn-soft lang-btn" id="language-btn" type="button" data-i18n="langToggle" aria-label="Switch language between English and Khmer">🌐 EN / ខ្មែរ</button>
     <div class="top-actions">
-      <button class="btn-pill btn-soft" id="confetti-btn" data-i18n="confetti">🎉 បន្ថែមក្រដាសពណ៌</button>
-      <button class="btn-pill" id="music-btn" type="button" aria-controls="music-player" aria-expanded="false" data-i18n="musicPlay">🎵 ចាក់បទចម្រៀងផ្អែម</button>
+      <button class="btn-pill btn-soft" id="confetti-btn" data-i18n="confetti">🎉 More Confetti</button>
+      <button class="btn-pill" id="music-btn" type="button" aria-controls="music-player" aria-expanded="false" data-i18n="musicPlay">🎵 Play Sweet Song</button>
     </div>
   </div>
 
-  <section class="music-player" id="music-player" role="dialog" aria-label="កម្មវិធីចាក់វីដេអូចម្រៀងថ្ងៃកំណើត" hidden>
+  <section class="music-player" id="music-player" role="dialog" aria-label="That Should Be Me video player" data-i18n-aria-label="musicDialogLabel" hidden>
     <div class="music-player-head">
-      <span data-i18n="musicHeading">🎵 បទចម្រៀងថ្ងៃកំណើត</span>
-      <button class="music-close" id="music-close" type="button" aria-label="បិទកម្មវិធីចាក់ចម្រៀង">×</button>
+      <span data-i18n="musicHeading">🎵 Sweet Birthday Song</span>
+      <button class="music-close" id="music-close" type="button" aria-label="Close music player" data-i18n-aria-label="musicCloseLabel">×</button>
     </div>
     <video id="music-video" controls playsinline webkit-playsinline preload="metadata">
       <source src="that-should-be-me-mobile.mp4" type="video/mp4" />
-      <span data-i18n="videoUnsupported">កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រវីដេអូនេះទេ។</span>
+      <span data-i18n="videoUnsupported">Your browser does not support this video.</span>
     </video>
     <p class="music-status" id="music-status" aria-live="polite"></p>
   </section>
@@ -1152,25 +1167,25 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-badge" data-i18n="heroBadge">☁️ កំណែថ្ងៃកំណើតពណ៌ខៀវស្រទន់ ☁️</div>
-      <h1><span data-i18n="heroTitle">រីករាយថ្ងៃកំណើត</span><br /><span class="solita-name" data-i18n="solita">SOLITA!</span> 🩵</h1>
-      <p data-i18n="heroDescription">សូមឱ្យថ្ងៃពិសេសរបស់អ្នកពោរពេញដោយភាពភ្លឺស្រទន់ និងស្រស់ស្អាតដូចមេឃពណ៌ខៀវ! ប៉ោងប៉ោងដែលអណ្តែត បន្លត់ទៀន បើកសំបុត្រសម្ងាត់ ហើយបួងសួងសំណាងល្អ។ ✨</p>
+      <div class="hero-badge" data-i18n="heroBadge">☁️ Special Baby Blue Birthday Edition ☁️</div>
+      <h1><span data-i18n="heroTitle">Happy Birthday,</span><br /><span class="solita-name" data-i18n="solita">SOLITA!</span> 🩵</h1>
+      <p data-i18n="heroDescription">May your special day be as soft, bright, and dreamy as baby-blue skies! Pop the floating balloons, blow out your candles, open your secret note, and make a wish. ✨</p>
       <div class="hero-actions">
-        <a href="#cake-section" class="btn-pill" style="text-decoration:none;"><span data-i18n="heroCake">🎂 បួងសួងសំណាងល្អ</span></a>
-        <a href="#envelope-section" class="btn-pill btn-soft" style="text-decoration:none;"><span data-i18n="heroCard">💌 បើកកាតរបស់អ្នក</span></a>
+        <a href="#cake-section" class="btn-pill" style="text-decoration:none;"><span data-i18n="heroCake">🎂 Make a Wish</span></a>
+        <a href="#envelope-section" class="btn-pill btn-soft" style="text-decoration:none;"><span data-i18n="heroCard">💌 Open Your Card</span></a>
       </div>
     </section>
 
     <!-- Cake Section -->
     <section class="section-card" id="cake-section">
-      <h2 class="section-title" data-i18n="cakeTitle">សូមបួងសួងថ្ងៃកំណើត SOLITA! 🎂</h2>
-      <p class="section-sub" data-i18n="cakeSubtitle">ចុចលើទៀននីមួយៗដើម្បីបន្លត់ ឬប្រើប៊ូតុងខាងក្រោម!</p>
+      <h2 class="section-title" data-i18n="cakeTitle">Make a Birthday Wish, SOLITA! 🎂</h2>
+      <p class="section-sub" data-i18n="cakeSubtitle">Click each candle to blow it out, or use the button below!</p>
       <div class="cake-stage">
         <div class="cake">
           <div class="candles" id="candles">
-            <div class="candle" title="ចុចដើម្បីបន្លត់ទៀន!" data-i18n-title="candleTip"><div class="flame"></div></div>
-            <div class="candle" title="ចុចដើម្បីបន្លត់ទៀន!" data-i18n-title="candleTip"><div class="flame"></div></div>
-            <div class="candle" title="ចុចដើម្បីបន្លត់ទៀន!" data-i18n-title="candleTip"><div class="flame"></div></div>
+            <div class="candle" title="Click to blow out!" data-i18n-title="candleTip"><div class="flame"></div></div>
+            <div class="candle" title="Click to blow out!" data-i18n-title="candleTip"><div class="flame"></div></div>
+            <div class="candle" title="Click to blow out!" data-i18n-title="candleTip"><div class="flame"></div></div>
           </div>
           <div class="cake-top">
             <div class="frosting-drips">
@@ -1196,25 +1211,25 @@
           </div>
           <div class="cake-plate"></div>
         </div>
-        <div class="cake-status" id="cake-status" aria-live="polite"></div>
+        <div class="cake-status" id="cake-status" aria-live="polite">3 candles still glowing ✨</div>
         <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
-          <button class="btn-pill" id="blow-all-btn"><span data-i18n="blowAll">💨 បន្លត់ទាំងអស់!</span></button>
-          <button class="btn-pill btn-soft" id="relight-btn"><span data-i18n="relight">🕯️ អុជទៀនឡើងវិញ</span></button>
+          <button class="btn-pill" id="blow-all-btn"><span data-i18n="blowAll">💨 Blow Out All!</span></button>
+          <button class="btn-pill btn-soft" id="relight-btn"><span data-i18n="relight">🕯️ Relight Candles</span></button>
         </div>
       </div>
     </section>
 
     <!-- Envelope Section -->
     <section class="section-card" id="envelope-section" style="padding-bottom: 56px;">
-      <h2 class="section-title" data-i18n="envelopeTitle">សំបុត្រផ្អែមល្ហែមសម្រាប់អ្នក 💌</h2>
-      <p class="section-sub" data-i18n="envelopeSubtitle">ប៉ះត្រាក្រមួនពណ៌ខៀវ ដើម្បីបើកសំបុត្រថ្ងៃកំណើត!</p>
+      <h2 class="section-title" data-i18n="envelopeTitle">A Sweet Note Just for You 💌</h2>
+      <p class="section-sub" data-i18n="envelopeSubtitle">Tap the baby-blue wax seal to open your birthday letter!</p>
       <div class="envelope-wrap">
-        <div class="envelope" id="envelope" title="ចុចដើម្បីបើក ឬបិទ" data-i18n-title="envelopeTip">
+        <div class="envelope" id="envelope" title="Click to open/close" data-i18n-title="envelopeTip">
           <div class="env-flap"></div>
           <div class="wax-seal">🩵</div>
           <div class="letter">
-            <h3 data-i18n="letterHeading">ជូនចំពោះ SOLITA ដ៏គួរឱ្យស្រឡាញ់,</h3>
-            <p data-i18n="letterBody">សូមជូនពរឱ្យអ្នកមានសំណើចគ្មានទីបញ្ចប់ មេឃស្រស់ស្អាត កាដូផ្អែមល្ហែម និងសុភមង្គលគ្រប់យ៉ាងដែលបេះដូងអ្នកប្រាថ្នា។ អរគុណដែលអ្នកជាខ្លួនអ្នកដ៏អស្ចារ្យ។ សូមឱ្យថ្ងៃកំណើតនេះគួរឱ្យស្រឡាញ់ និងសប្បាយរីករាយបំផុត! ☁️✨</p>
+            <h3 data-i18n="letterHeading">Dearest SOLITA,</h3>
+            <p data-i18n="letterBody">Wishing you endless laughter, cozy skies, sweet surprises, and every happiness your heart dreams of. Thank you for being so wonderfully you. Have the cutest, happiest birthday ever! ☁️✨</p>
           </div>
           <div class="env-front"></div>
         </div>
@@ -1223,17 +1238,17 @@
 
     <!-- Flippable Cards -->
     <section class="section-card">
-      <h2 class="section-title" data-i18n="cardsTitle">ហេតុអ្វី SOLITA អស្ចារ្យ ☁️</h2>
-      <p class="section-sub" data-i18n="cardsSubtitle">ប៉ះកាតនីមួយៗដើម្បីបង្វិល និងមើលពាក្យសរសើរ!</p>
+      <h2 class="section-title" data-i18n="cardsTitle">Reasons Why SOLITA is Amazing ☁️</h2>
+      <p class="section-sub" data-i18n="cardsSubtitle">Tap each card to flip it and reveal a sweet compliment!</p>
       <div class="cards-grid">
         <div class="flip-card">
           <div class="flip-inner">
             <div class="flip-face flip-front">
               <div class="card-emoji">🌸</div>
-              <h3 class="font-display" data-i18n="card1Title">ស្នាមញញឹមរបស់អ្នក</h3>
+              <h3 class="font-display" data-i18n="card1Title">Your Smile</h3>
             </div>
             <div class="flip-face flip-back">
-              <span data-i18n="card1Body">ស្នាមញញឹមរបស់អ្នកអាចធ្វើឱ្យថ្ងៃដែលមានពពកច្រើនភ្លឺឡើង ដូចពន្លឺថ្ងៃរះកាត់មេឃខៀវ!</span>
+              <span data-i18n="card1Body">Your smile can brighten up even the cloudiest days like sunshine peeking through baby-blue skies!</span>
             </div>
           </div>
         </div>
@@ -1242,10 +1257,10 @@
           <div class="flip-inner">
             <div class="flip-face flip-front">
               <div class="card-emoji">🩵</div>
-              <h3 class="font-display" data-i18n="card2Title">ចិត្តសប្បុរសរបស់អ្នក</h3>
+              <h3 class="font-display" data-i18n="card2Title">Your Kindness</h3>
             </div>
             <div class="flip-face flip-back">
-              <span data-i18n="card2Body">អ្នកមានបេះដូងផ្អែមល្ហែម ហើយធ្វើឱ្យមនុស្សជុំវិញខ្លួនមានអារម្មណ៍ថាត្រូវបានយកចិត្តទុកដាក់ និងសប្បាយរីករាយ។</span>
+              <span data-i18n="card2Body">You have the sweetest heart and make everyone around you feel cared for and happy.</span>
             </div>
           </div>
         </div>
@@ -1254,10 +1269,10 @@
           <div class="flip-inner">
             <div class="flip-face flip-front">
               <div class="card-emoji">✨</div>
-              <h3 class="font-display" data-i18n="card3Title">ភាពទាក់ទាញរបស់អ្នក</h3>
+              <h3 class="font-display" data-i18n="card3Title">Your Vibe</h3>
             </div>
             <div class="flip-face flip-back">
-              <span data-i18n="card3Body">ស្ងប់ស្ងាត់ គួរឱ្យស្រឡាញ់ សប្បាយ និងមិនអាចបំភ្លេចបាន — រាល់ពេលជាមួយអ្នកសុទ្ធតែពិសេស!</span>
+              <span data-i18n="card3Body">Calm, cute, fun, and unforgettable — every moment with you feels special!</span>
             </div>
           </div>
         </div>
@@ -1266,10 +1281,10 @@
           <div class="flip-inner">
             <div class="flip-face flip-front">
               <div class="card-emoji">🦋</div>
-              <h3 class="font-display" data-i18n="card4Title">ក្តីសុបិនរបស់អ្នក</h3>
+              <h3 class="font-display" data-i18n="card4Title">Your Dreams</h3>
             </div>
             <div class="flip-face flip-back">
-              <span data-i18n="card4Body">សូមឱ្យឆ្នាំថ្មីនេះនាំអ្នកខិតទៅជិតអ្វីៗដ៏អស្ចារ្យដែលអ្នកធ្លាប់ប្រាថ្នា!</span>
+              <span data-i18n="card4Body">May this new year bring you closer to everything wonderful you've ever wished for!</span>
             </div>
           </div>
         </div>
@@ -1278,10 +1293,10 @@
 
     <!-- Wish Jar -->
     <section class="section-card">
-      <h2 class="section-title" data-i18n="jarTitle">ក្អមបំណងប្រាថ្នាភ្លឺចែងចាំង 🫙✨</h2>
-      <p class="section-sub" data-i18n="jarSubtitle">ប៉ះក្អមដើម្បីទាញយកពាក្យជូនពរ ឬដាក់សាររបស់អ្នកចូល!</p>
+      <h2 class="section-title" data-i18n="jarTitle">Glowing Wish Jar 🫙✨</h2>
+      <p class="section-sub" data-i18n="jarSubtitle">Tap the jar to pull out a birthday wish, or tuck your own note inside!</p>
       <div class="jar-layout">
-        <div class="wish-jar" id="wish-jar" title="ចុចដើម្បីរើសពាក្យជូនពរ!" data-i18n-title="jarTip">
+        <div class="wish-jar" id="wish-jar" title="Click to pick a wish!" data-i18n-title="jarTip">
           <div class="jar-lid"></div>
           <div class="jar-note-pill" style="background:#BAE6FD; --rot:-14deg;"></div>
           <div class="jar-note-pill" style="background:#FBCFE8; --rot:12deg;"></div>
@@ -1290,41 +1305,181 @@
           <div class="jar-note-pill" style="background:#7DD3FC; --rot:-18deg;"></div>
           <div class="jar-note-pill" style="background:#FFFFFF; --rot:8deg;"></div>
         </div>
-        <div class="wish-display" id="wish-display" aria-live="polite"></div>
+        <div class="wish-display" id="wish-display" aria-live="polite">Tap the glowing jar above for a wish! 🩵</div>
         <form class="wish-form" id="wish-form">
-          <input type="text" class="wish-input" id="wish-input" placeholder="សរសេរពាក្យជូនពរដ៏គួរឱ្យស្រឡាញ់សម្រាប់ SOLITA..." data-i18n-placeholder="wishPlaceholder" maxlength="120" required />
-          <button type="submit" class="btn-pill"><span data-i18n="addWish">➕ បន្ថែមពាក្យជូនពរ</span></button>
+          <input type="text" class="wish-input" id="wish-input" placeholder="Write a cute wish for SOLITA..." data-i18n-placeholder="wishPlaceholder" maxlength="120" required />
+          <button type="submit" class="btn-pill"><span data-i18n="addWish">➕ Add Wish</span></button>
         </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <span data-i18n="footer">រៀបចំដោយក្តីស្រឡាញ់ 🩵 និងផ្កាភ្លើង ជាពិសេសសម្រាប់</span> <strong>SOLITA</strong>
+    <span data-i18n="footer">Made with 🩵 &amp; sparkles specially for</span> <strong data-i18n="footerName">SOLITA</strong>
   </footer>
 
   <script>
     const translations = {
-      pageTitle:'រីករាយថ្ងៃកំណើត SOLITA! 🩵✨', brand:'🩵 ជូនចំពោះ SOLITA', confetti:'🎉 បន្ថែមក្រដាសពណ៌', musicPlay:'🎵 ចាក់បទចម្រៀងផ្អែម', musicPause:'🎵 ផ្អាកបទចម្រៀង', musicHeading:'🎵 បទចម្រៀងថ្ងៃកំណើត', videoUnsupported:'កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រវីដេអូនេះទេ។',
-      heroBadge:'☁️ កំណែថ្ងៃកំណើតពណ៌ខៀវស្រទន់ ☁️', heroDescription:'សូមឱ្យថ្ងៃពិសេសរបស់អ្នកពោរពេញដោយភាពភ្លឺស្រទន់ និងស្រស់ស្អាតដូចមេឃពណ៌ខៀវ! ប៉ោងប៉ោងដែលអណ្តែត បន្លត់ទៀន បើកសំបុត្រសម្ងាត់ ហើយបួងសួងសំណាងល្អ។ ✨', heroCake:'🎂 បួងសួងសំណាងល្អ', heroCard:'💌 បើកកាតរបស់អ្នក', heroTitle:'រីករាយថ្ងៃកំណើត', solita:'SOLITA!',
-      cakeTitle:'សូមបួងសួងថ្ងៃកំណើត SOLITA! 🎂', cakeSubtitle:'ចុចលើទៀននីមួយៗដើម្បីបន្លត់ ឬប្រើប៊ូតុងខាងក្រោម!', candleTip:'ចុចដើម្បីបន្លត់ទៀន!', blowAll:'💨 បន្លត់ទាំងអស់!', relight:'🕯️ អុជទៀនឡើងវិញ', candles0:'អបអរសាទរ! ទៀនរលត់អស់ហើយ — សូមឱ្យបំណងប្រាថ្នាក្លាយជាការពិត SOLITA! 🎉🩵', candles1:'នៅសល់ទៀន ១ ដើមកំពុងភ្លឺ ✨', candles2:'នៅសល់ទៀន ២ ដើមកំពុងភ្លឺ ✨', candles3:'នៅសល់ទៀន ៣ ដើមកំពុងភ្លឺ ✨',
-      envelopeTitle:'សំបុត្រផ្អែមល្ហែមសម្រាប់អ្នក 💌', envelopeSubtitle:'ប៉ះត្រាក្រមួនពណ៌ខៀវ ដើម្បីបើកសំបុត្រថ្ងៃកំណើត!', envelopeTip:'ចុចដើម្បីបើក ឬបិទ', letterHeading:'ជូនចំពោះ SOLITA ដ៏គួរឱ្យស្រឡាញ់,', letterBody:'សូមជូនពរឱ្យអ្នកមានសំណើចគ្មានទីបញ្ចប់ មេឃស្រស់ស្អាត កាដូផ្អែមល្ហែម និងសុភមង្គលគ្រប់យ៉ាងដែលបេះដូងអ្នកប្រាថ្នា។ អរគុណដែលអ្នកជាខ្លួនអ្នកដ៏អស្ចារ្យ។ សូមឱ្យថ្ងៃកំណើតនេះគួរឱ្យស្រឡាញ់ និងសប្បាយរីករាយបំផុត! ☁️✨',
-      cardsTitle:'ហេតុអ្វី SOLITA អស្ចារ្យ ☁️', cardsSubtitle:'ប៉ះកាតនីមួយៗដើម្បីបង្វិល និងមើលពាក្យសរសើរ!', card1Title:'ស្នាមញញឹមរបស់អ្នក', card1Body:'ស្នាមញញឹមរបស់អ្នកអាចធ្វើឱ្យថ្ងៃដែលមានពពកច្រើនភ្លឺឡើង ដូចពន្លឺថ្ងៃរះកាត់មេឃខៀវ!', card2Title:'ចិត្តសប្បុរសរបស់អ្នក', card2Body:'អ្នកមានបេះដូងផ្អែមល្ហែម ហើយធ្វើឱ្យមនុស្សជុំវិញខ្លួនមានអារម្មណ៍ថាត្រូវបានយកចិត្តទុកដាក់ និងសប្បាយរីករាយ។', card3Title:'ភាពទាក់ទាញរបស់អ្នក', card3Body:'ស្ងប់ស្ងាត់ គួរឱ្យស្រឡាញ់ សប្បាយ និងមិនអាចបំភ្លេចបាន — រាល់ពេលជាមួយអ្នកសុទ្ធតែពិសេស!', card4Title:'ក្តីសុបិនរបស់អ្នក', card4Body:'សូមឱ្យឆ្នាំថ្មីនេះនាំអ្នកខិតទៅជិតអ្វីៗដ៏អស្ចារ្យដែលអ្នកធ្លាប់ប្រាថ្នា!',
-      jarTitle:'ក្អមបំណងប្រាថ្នាភ្លឺចែងចាំង 🫙✨', jarSubtitle:'ប៉ះក្អមដើម្បីទាញយកពាក្យជូនពរ ឬដាក់សាររបស់អ្នកចូល!', jarTip:'ចុចដើម្បីរើសពាក្យជូនពរ!', jarPrompt:'ប៉ះក្អមភ្លឺខាងលើ ដើម្បីទទួលបានពាក្យជូនពរ! 🩵', wishPlaceholder:'សរសេរពាក្យជូនពរដ៏គួរឱ្យស្រឡាញ់សម្រាប់ SOLITA...', addWish:'➕ បន្ថែមពាក្យជូនពរ', wishAdded:'បានបន្ថែមពាក្យជូនពររបស់អ្នក៖ “{wish}” 🩵', footer:'រៀបចំដោយក្តីស្រឡាញ់ 🩵 និងផ្កាភ្លើង ជាពិសេសសម្រាប់', musicHelp:'ប៉ះប៊ូតុងចាក់នៅលើវីដេអូ ដើម្បីចាប់ផ្តើមចម្រៀង។', videoError:'មិនអាចផ្ទុកវីដេអូបានទេ។ សូមប្រាកដថាឯកសារ that-should-be-me-mobile.mp4 ត្រូវបានដាក់ជាមួយគេហទំព័រនៅពេលបោះពុម្ពផ្សាយ។'
+      en: {
+        pageTitle: 'Happy Birthday SOLITA! 🩵✨',
+        brand: '🩵 For SOLITA',
+        langToggle: '🌐 EN / ខ្មែរ',
+        langAriaToKm: 'Switch language to Khmer',
+        langAriaToEn: 'Switch language to English',
+        confetti: '🎉 More Confetti',
+        musicPlay: '🎵 Play Sweet Song',
+        musicPause: '🎵 Pause Sweet Song',
+        musicHeading: '🎵 Sweet Birthday Song',
+        musicDialogLabel: 'That Should Be Me video player',
+        musicCloseLabel: 'Close music player',
+        videoUnsupported: 'Your browser does not support this video.',
+        heroBadge: '☁️ Special Baby Blue Birthday Edition ☁️',
+        heroTitle: 'Happy Birthday,',
+        solita: 'SOLITA!',
+        heroDescription: 'May your special day be as soft, bright, and dreamy as baby-blue skies! Pop the floating balloons, blow out your candles, open your secret note, and make a wish. ✨',
+        heroCake: '🎂 Make a Wish',
+        heroCard: '💌 Open Your Card',
+        cakeTitle: 'Make a Birthday Wish, SOLITA! 🎂',
+        cakeSubtitle: 'Click each candle to blow it out, or use the button below!',
+        candleTip: 'Click to blow out!',
+        blowAll: '💨 Blow Out All!',
+        relight: '🕯️ Relight Candles',
+        candles0: 'Yay! All candles blown out — make your wish come true, SOLITA! 🎉🩵',
+        candles1: '1 candle still glowing ✨',
+        candles2: '2 candles still glowing ✨',
+        candles3: '3 candles still glowing ✨',
+        envelopeTitle: 'A Sweet Note Just for You 💌',
+        envelopeSubtitle: 'Tap the baby-blue wax seal to open your birthday letter!',
+        envelopeTip: 'Click to open/close',
+        letterHeading: 'Dearest SOLITA,',
+        letterBody: 'Wishing you endless laughter, cozy skies, sweet surprises, and every happiness your heart dreams of. Thank you for being so wonderfully you. Have the cutest, happiest birthday ever! ☁️✨',
+        cardsTitle: 'Reasons Why SOLITA is Amazing ☁️',
+        cardsSubtitle: 'Tap each card to flip it and reveal a sweet compliment!',
+        card1Title: 'Your Smile',
+        card1Body: 'Your smile can brighten up even the cloudiest days like sunshine peeking through baby-blue skies!',
+        card2Title: 'Your Kindness',
+        card2Body: 'You have the sweetest heart and make everyone around you feel cared for and happy.',
+        card3Title: 'Your Vibe',
+        card3Body: 'Calm, cute, fun, and unforgettable — every moment with you feels special!',
+        card4Title: 'Your Dreams',
+        card4Body: "May this new year bring you closer to everything wonderful you've ever wished for!",
+        jarTitle: 'Glowing Wish Jar 🫙✨',
+        jarSubtitle: 'Tap the jar to pull out a birthday wish, or tuck your own note inside!',
+        jarTip: 'Click to pick a wish!',
+        jarPrompt: 'Tap the glowing jar above for a wish! 🩵',
+        wishPlaceholder: 'Write a cute wish for SOLITA...',
+        addWish: '➕ Add Wish',
+        wishAdded: 'Added your wish: “{wish}” 🩵',
+        footer: 'Made with 🩵 & sparkles specially for',
+        footerName: 'SOLITA',
+        musicHelp: 'Tap the play control on the video to start the song.',
+        videoError: 'The video file could not load. Make sure that-should-be-me-mobile.mp4 is included with the website when you publish it.'
+      },
+      km: {
+        pageTitle: 'រីករាយថ្ងៃកំណើត SOLITA! 🩵✨',
+        brand: '🩵 ជូនចំពោះ SOLITA',
+        langToggle: '🌐 EN / ខ្មែរ',
+        langAriaToKm: 'ប្តូរភាសាទៅភាសាខ្មែរ',
+        langAriaToEn: 'ប្តូរភាសាទៅភាសាអង់គ្លេស',
+        confetti: '🎉 បន្ថែមក្រដាសពណ៌',
+        musicPlay: '🎵 ចាក់បទចម្រៀងផ្អែម',
+        musicPause: '🎵 ផ្អាកបទចម្រៀង',
+        musicHeading: '🎵 បទចម្រៀងថ្ងៃកំណើត',
+        musicDialogLabel: 'កម្មវិធីចាក់វីដេអូចម្រៀងថ្ងៃកំណើត',
+        musicCloseLabel: 'បិទកម្មវិធីចាក់ចម្រៀង',
+        videoUnsupported: 'កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រវីដេអូនេះទេ។',
+        heroBadge: '☁️ កំណែថ្ងៃកំណើតពណ៌ខៀវស្រទន់ ☁️',
+        heroTitle: 'រីករាយថ្ងៃកំណើត',
+        solita: 'SOLITA!',
+        heroDescription: 'សូមឱ្យថ្ងៃពិសេសរបស់អ្នកពោរពេញដោយភាពភ្លឺស្រទន់ និងស្រស់ស្អាតដូចមេឃពណ៌ខៀវ! ប៉ោងប៉ោងដែលអណ្តែត បន្លត់ទៀន បើកសំបុត្រសម្ងាត់ ហើយបួងសួងសំណាងល្អ។ ✨',
+        heroCake: '🎂 បួងសួងសំណាងល្អ',
+        heroCard: '💌 បើកកាតរបស់អ្នក',
+        cakeTitle: 'សូមបួងសួងថ្ងៃកំណើត SOLITA! 🎂',
+        cakeSubtitle: 'ចុចលើទៀននីមួយៗដើម្បីបន្លត់ ឬប្រើប៊ូតុងខាងក្រោម!',
+        candleTip: 'ចុចដើម្បីបន្លត់ទៀន!',
+        blowAll: '💨 បន្លត់ទាំងអស់!',
+        relight: '🕯️ អុជទៀនឡើងវិញ',
+        candles0: 'អបអរសាទរ! ទៀនរលត់អស់ហើយ — សូមឱ្យបំណងប្រាថ្នាក្លាយជាការពិត SOLITA! 🎉🩵',
+        candles1: 'នៅសល់ទៀន ១ ដើមកំពុងភ្លឺ ✨',
+        candles2: 'នៅសល់ទៀន ២ ដើមកំពុងភ្លឺ ✨',
+        candles3: 'នៅសល់ទៀន ៣ ដើមកំពុងភ្លឺ ✨',
+        envelopeTitle: 'សំបុត្រផ្អែមល្ហែមសម្រាប់អ្នក 💌',
+        envelopeSubtitle: 'ប៉ះត្រាក្រមួនពណ៌ខៀវ ដើម្បីបើកសំបុត្រថ្ងៃកំណើត!',
+        envelopeTip: 'ចុចដើម្បីបើក ឬបិទ',
+        letterHeading: 'ជូនចំពោះ SOLITA ដ៏គួរឱ្យស្រឡាញ់,',
+        letterBody: 'សូមជូនពរឱ្យអ្នកមានសំណើចគ្មានទីបញ្ចប់ មេឃស្រស់ស្អាត កាដូផ្អែមល្ហែម និងសុភមង្គលគ្រប់យ៉ាងដែលបេះដូងអ្នកប្រាថ្នា។ អរគុណដែលអ្នកជាខ្លួនអ្នកដ៏អស្ចារ្យ។ សូមឱ្យថ្ងៃកំណើតនេះគួរឱ្យស្រឡាញ់ និងសប្បាយរីករាយបំផុត! ☁️✨',
+        cardsTitle: 'ហេតុអ្វី SOLITA អស្ចារ្យ ☁️',
+        cardsSubtitle: 'ប៉ះកាតនីមួយៗដើម្បីបង្វិល និងមើលពាក្យសរសើរ!',
+        card1Title: 'ស្នាមញញឹមរបស់អ្នក',
+        card1Body: 'ស្នាមញញឹមរបស់អ្នកអាចធ្វើឱ្យថ្ងៃដែលមានពពកច្រើនភ្លឺឡើង ដូចពន្លឺថ្ងៃរះកាត់មេឃខៀវ!',
+        card2Title: 'ចិត្តសប្បុរសរបស់អ្នក',
+        card2Body: 'អ្នកមានបេះដូងផ្អែមល្ហែម ហើយធ្វើឱ្យមនុស្សជុំវិញខ្លួនមានអារម្មណ៍ថាត្រូវបានយកចិត្តទុកដាក់ និងសប្បាយរីករាយ។',
+        card3Title: 'ភាពទាក់ទាញរបស់អ្នក',
+        card3Body: 'ស្ងប់ស្ងាត់ គួរឱ្យស្រឡាញ់ សប្បាយ និងមិនអាចបំភ្លេចបាន — រាល់ពេលជាមួយអ្នកសុទ្ធតែពិសេស!',
+        card4Title: 'ក្តីសុបិនរបស់អ្នក',
+        card4Body: 'សូមឱ្យឆ្នាំថ្មីនេះនាំអ្នកខិតទៅជិតអ្វីៗដ៏អស្ចារ្យដែលអ្នកធ្លាប់ប្រាថ្នា!',
+        jarTitle: 'ក្អមបំណងប្រាថ្នាភ្លឺចែងចាំង 🫙✨',
+        jarSubtitle: 'ប៉ះក្អមដើម្បីទាញយកពាក្យជូនពរ ឬដាក់សាររបស់អ្នកចូល!',
+        jarTip: 'ចុចដើម្បីរើសពាក្យជូនពរ!',
+        jarPrompt: 'ប៉ះក្អមភ្លឺខាងលើ ដើម្បីទទួលបានពាក្យជូនពរ! 🩵',
+        wishPlaceholder: 'សរសេរពាក្យជូនពរដ៏គួរឱ្យស្រឡាញ់សម្រាប់ SOLITA...',
+        addWish: '➕ បន្ថែមពាក្យជូនពរ',
+        wishAdded: 'បានបន្ថែមពាក្យជូនពររបស់អ្នក៖ “{wish}” 🩵',
+        footer: 'រៀបចំដោយក្តីស្រឡាញ់ 🩵 និងផ្កាភ្លើង ជាពិសេសសម្រាប់',
+        footerName: 'SOLITA',
+        musicHelp: 'ប៉ះប៊ូតុងចាក់នៅលើវីដេអូ ដើម្បីចាប់ផ្តើមចម្រៀង។',
+        videoError: 'មិនអាចផ្ទុកវីដេអូបានទេ។ សូមប្រាកដថាឯកសារ that-should-be-me-mobile.mp4 ត្រូវបានដាក់ជាមួយគេហទំព័រនៅពេលបោះពុម្ពផ្សាយ។'
+      }
     };
-    const currentLanguage = 'km';
+
+    function getSavedLanguage() {
+      try {
+        const saved = localStorage.getItem('solita_lang');
+        if (saved === 'en' || saved === 'km') return saved;
+      } catch (_) {}
+      return 'en';
+    }
+    function saveLanguage(lang) {
+      try { localStorage.setItem('solita_lang', lang); } catch (_) {}
+    }
+    let currentLanguage = getSavedLanguage();
+    const languageButton = document.getElementById('language-btn');
+
     function renderLanguage() {
+      const dict = translations[currentLanguage];
       document.documentElement.lang = currentLanguage;
+      document.title = dict.pageTitle;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (translations[key] !== undefined) el.textContent = translations[key];
+        if (dict[key] !== undefined) el.textContent = dict[key];
       });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = translations[el.dataset.i18nPlaceholder]);
-      document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = translations[el.dataset.i18nTitle]);
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const value = dict[el.dataset.i18nPlaceholder];
+        if (value !== undefined) el.placeholder = value;
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const value = dict[el.dataset.i18nTitle];
+        if (value !== undefined) el.title = value;
+      });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const value = dict[el.dataset.i18nAriaLabel];
+        if (value !== undefined) el.setAttribute('aria-label', value);
+      });
+      if (languageButton) {
+        languageButton.setAttribute('aria-label', currentLanguage === 'en' ? dict.langAriaToKm : dict.langAriaToEn);
+      }
       renderCakeStatus();
       renderWishDisplay();
       renderMusicButton();
       renderMusicStatus();
+    }
+
+    if (languageButton) {
+      languageButton.addEventListener('click', () => {
+        currentLanguage = currentLanguage === 'en' ? 'km' : 'en';
+        saveLanguage(currentLanguage);
+        renderLanguage();
+      });
     }
 
     // ---------- Confetti Engine ----------
@@ -1428,7 +1583,7 @@
     function renderCakeStatus() {
       if (!cakeStatus || !candles.length) return;
       const remaining = candles.filter(c => !c.classList.contains('out')).length;
-      cakeStatus.textContent = translations[`candles${remaining}`];
+      cakeStatus.textContent = translations[currentLanguage][`candles${remaining}`];
     }
     function updateCakeStatus() {
       const remaining = candles.filter(c => !c.classList.contains('out')).length;
@@ -1473,22 +1628,29 @@
 
     // ---------- Wish Jar ----------
     const wishes = [
-      { km:'សូមឱ្យរាល់ព្រឹករបស់អ្នកស្រស់ស្រាយ ភ្លឺថ្លា និងពោរពេញដោយសេចក្តីរីករាយតូចៗ! ☁️' },
-      { km:'សូមជូនពរ SOLITA ឱ្យមានសំណើចគ្មានទីបញ្ចប់ សុខភាពល្អ និងដំណើរផ្សងព្រេងដ៏អស្ចារ្យ! 🩵' },
-      { km:'សូមឱ្យបំណងប្រាថ្នាសម្ងាត់ទាំងអស់របស់អ្នកក្លាយជាការពិតដ៏អស្ចារ្យក្នុងឆ្នាំនេះ! ✨' },
-      { km:'សូមផ្ញើប៉ោងប៉ោងពណ៌ខៀវពេញមេឃ និងការឱបដ៏កក់ក្តៅជូនអ្នកនៅថ្ងៃនេះ! 🎈' },
-      { km:'សូមឱ្យអ្នកនៅតែផ្អែមល្ហែម ចិត្តល្អ និងអស្ចារ្យដូចពេលនេះជានិច្ច! 🌸' }
+      { en:'May every morning of yours be fresh, bright, and full of little joys! ☁️', km:'សូមឱ្យរាល់ព្រឹករបស់អ្នកស្រស់ស្រាយ ភ្លឺថ្លា និងពោរពេញដោយសេចក្តីរីករាយតូចៗ! ☁️' },
+      { en:'Wishing SOLITA endless laughter, good health, and amazing adventures! 🩵', km:'សូមជូនពរ SOLITA ឱ្យមានសំណើចគ្មានទីបញ្ចប់ សុខភាពល្អ និងដំណើរផ្សងព្រេងដ៏អស្ចារ្យ! 🩵' },
+      { en:'May all your secret wishes come true in the most wonderful way this year! ✨', km:'សូមឱ្យបំណងប្រាថ្នាសម្ងាត់ទាំងអស់របស់អ្នកក្លាយជាការពិតដ៏អស្ចារ្យក្នុងឆ្នាំនេះ! ✨' },
+      { en:'Sending a sky full of baby-blue balloons and the warmest hugs your way today! 🎈', km:'សូមផ្ញើប៉ោងប៉ោងពណ៌ខៀវពេញមេឃ និងការឱបដ៏កក់ក្តៅជូនអ្នកនៅថ្ងៃនេះ! 🎈' },
+      { en:'May you always stay as sweet, kind, and amazing as you are right now! 🌸', km:'សូមឱ្យអ្នកនៅតែផ្អែមល្ហែម ចិត្តល្អ និងអស្ចារ្យដូចពេលនេះជានិច្ច! 🌸' }
     ];
     const wishDisplay = document.getElementById('wish-display');
     const wishJar = document.getElementById('wish-jar');
     let activeWish = null;
+    function getWishText(wish) {
+      if (!wish) return '';
+      if (wish.type === 'added') return wish.text;
+      if (wish.lang) return wish[wish.lang] || wish.en || wish.km || '';
+      return wish[currentLanguage] || wish.en || wish.km || '';
+    }
     function renderWishDisplay() {
       if (!wishDisplay) return;
-      if (!activeWish) { wishDisplay.textContent = translations.jarPrompt; return; }
+      const dict = translations[currentLanguage];
+      if (!activeWish) { wishDisplay.textContent = dict.jarPrompt; return; }
       if (activeWish.type === 'added') {
-        wishDisplay.textContent = translations.wishAdded.replace('{wish}', activeWish.text);
+        wishDisplay.textContent = dict.wishAdded.replace('{wish}', getWishText(activeWish));
       } else {
-        wishDisplay.textContent = activeWish.km;
+        wishDisplay.textContent = getWishText(activeWish);
       }
     }
     wishJar.addEventListener('click', () => {
@@ -1502,8 +1664,8 @@
       const input = document.getElementById('wish-input');
       const val = input.value.trim();
       if (!val) return;
-      activeWish = { type:'added', text:val, lang:'km' };
-      wishes.push({ km:val });
+      activeWish = { type:'added', text:val, lang: currentLanguage };
+      wishes.push({ en: val, km: val, lang: currentLanguage });
       renderWishDisplay();
       input.value = '';
       launchConfetti(25);
@@ -1544,13 +1706,14 @@
     const musicStatus = document.getElementById('music-status');
     let musicStatusKey = '';
     function renderMusicStatus() {
-      musicStatus.textContent = musicStatusKey ? translations[musicStatusKey] : '';
+      const dict = translations[currentLanguage];
+      musicStatus.textContent = musicStatusKey && dict[musicStatusKey] ? dict[musicStatusKey] : '';
     }
 
     function renderMusicButton() {
       if (!musicButton) return;
       const key = !musicVideo.paused && !musicVideo.ended ? 'musicPause' : 'musicPlay';
-      musicButton.textContent = translations[key];
+      musicButton.textContent = translations[currentLanguage][key];
     }
     musicVideo.addEventListener('play', renderMusicButton);
     musicVideo.addEventListener('pause', renderMusicButton);
