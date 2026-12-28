@@ -33,6 +33,8 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -40,6 +42,7 @@
       color: var(--navy-text);
       background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 35%, #E0F2FE 70%, #BAE6FD 100%);
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       position: relative;
     }
@@ -164,31 +167,40 @@
     /* Top Floating Bar */
     .top-bar {
       position: sticky;
-      top: 14px;
+      top: max(8px, env(safe-area-inset-top));
       z-index: 50;
-      max-width: 960px;
+      width: calc(100% - 20px);
       margin: 0 auto;
-      padding: 0 16px;
-      display: flex;
-      justify-content: space-between;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-pill {
+      justify-self: start;
       background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(10px);
-      border: 2px solid var(--baby-blue-200);
-      padding: 8px 18px;
+      border: 1px solid var(--baby-blue-200);
+      padding: 6px 12px;
       border-radius: 999px;
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
       color: var(--baby-blue-600);
       box-shadow: var(--shadow-soft);
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .top-actions {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
     }
 
     .btn-pill {
@@ -206,6 +218,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .btn-pill:hover {
@@ -223,26 +237,35 @@
       border: 2px solid var(--baby-blue-300);
     }
 
+    .top-bar .btn-pill {
+      min-width: 0;
+      min-height: 44px;
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: clamp(0.76rem, 3.5vw, 0.9rem);
+      white-space: nowrap;
+    }
+
     /* Main Container */
     main {
       position: relative;
       z-index: 10;
-      max-width: 960px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 18px 80px;
+      padding: 18px 12px 48px;
       display: flex;
       flex-direction: column;
-      gap: 48px;
+      gap: 22px;
     }
 
     /* Hero Section */
     .hero {
       text-align: center;
-      padding: 44px 24px 36px;
+      padding: 28px 16px 24px;
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
-      border: 3px solid #FFFFFF;
-      border-radius: 36px;
+      border: 2px solid #FFFFFF;
+      border-radius: 26px;
       box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
@@ -250,14 +273,15 @@
 
     .hero-badge {
       display: inline-block;
+      max-width: 100%;
       background: var(--baby-blue-100);
       color: var(--baby-blue-600);
       border: 2px dashed var(--baby-blue-300);
-      padding: 6px 16px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
+      font-size: 0.76rem;
+      margin-bottom: 12px;
       animation: wiggle 3.2s ease-in-out infinite;
     }
 
@@ -267,10 +291,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.1rem);
-      line-height: 1.12;
+      font-size: clamp(2.15rem, 10vw, 3.6rem);
+      line-height: 1.04;
       color: var(--navy-text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: 0.5px;
     }
 
@@ -295,33 +319,39 @@
 
     .hero p {
       max-width: 600px;
-      margin: 0 auto 24px;
-      font-size: 1.1rem;
-      line-height: 1.65;
+      margin: 0 auto 18px;
+      font-size: 1rem;
+      line-height: 1.55;
       color: var(--slate-soft);
       font-weight: 600;
     }
 
     .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .hero-actions .btn-pill,
+    .section-card .btn-pill {
+      min-height: 46px;
       justify-content: center;
-      gap: 12px;
     }
 
     /* Section Card Base */
     .section-card {
       background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(10px);
-      border: 3px solid #FFFFFF;
-      border-radius: 32px;
-      padding: 36px 24px;
+      border: 2px solid #FFFFFF;
+      border-radius: 25px;
+      padding: 26px 15px;
       box-shadow: var(--shadow-card);
       text-align: center;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-size: clamp(1.45rem, 7vw, 1.9rem);
+      line-height: 1.15;
       color: var(--navy-text);
       margin-bottom: 8px;
     }
@@ -329,8 +359,9 @@
     .section-sub {
       color: var(--slate-soft);
       font-weight: 600;
-      margin-bottom: 26px;
-      font-size: 1rem;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      line-height: 1.45;
     }
 
     /* Kawaii Cake Section */
@@ -339,7 +370,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 26px 0 12px;
+      padding: 18px 0 6px;
     }
 
     .cake {
@@ -350,11 +381,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
+      transform: scale(.92);
+      transform-origin: center top;
+      margin-bottom: -12px;
     }
 
     .candles {
       display: flex;
-      gap: 22px;
+      gap: 18px;
       margin-bottom: -4px;
       z-index: 4;
     }
@@ -374,6 +408,14 @@
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(2, 132, 199, 0.2);
       transition: transform 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    /* Bigger tap target for small fingers without changing the visual size */
+    .candle::after {
+      content: '';
+      position: absolute;
+      inset: -12px -10px;
     }
 
     .candle:hover {
@@ -542,17 +584,24 @@
       flex-direction: column;
       align-items: center;
       margin-top: 12px;
+      transition: margin-top 0.45s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* Make room for the letter so it never covers the section heading */
+    .envelope-wrap.open {
+      margin-top: 136px;
     }
 
     .envelope {
       position: relative;
-      width: min(380px, 92vw);
-      height: 230px;
+      width: min(340px, 100%);
+      height: 218px;
       background: #BAE6FD;
       border-radius: 18px;
       cursor: pointer;
       box-shadow: 0 16px 34px rgba(14, 165, 233, 0.22);
       transition: transform 0.25s ease;
+      touch-action: manipulation;
     }
 
     .envelope:hover {
@@ -565,8 +614,8 @@
       left: 0;
       width: 0;
       height: 0;
-      border-left: calc(min(380px, 92vw) / 2) solid transparent;
-      border-right: calc(min(380px, 92vw) / 2) solid transparent;
+      border-left: min(170px, calc((100vw - 58px) / 2)) solid transparent;
+      border-right: min(170px, calc((100vw - 58px) / 2)) solid transparent;
       border-top: 125px solid #7DD3FC;
       transform-origin: top center;
       transition: transform 0.6s cubic-bezier(.4, 0, .2, 1);
@@ -616,16 +665,18 @@
 
     .letter {
       position: absolute;
-      left: 16px;
-      right: 16px;
+      left: 10px;
+      right: 10px;
       bottom: 14px;
       height: 196px;
       background: #FFFFFF;
       border: 2px solid var(--baby-blue-200);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 14px;
       z-index: 2;
-      transition: transform 0.65s cubic-bezier(.34, 1.4, .64, 1);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.65s cubic-bezier(.34, 1.4, .64, 1), opacity 0.25s ease, visibility 0s linear 0.25s;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -634,8 +685,11 @@
     }
 
     .envelope.open .letter {
-      transform: translateY(-108px);
+      transform: translateY(-96px);
+      opacity: 1;
+      visibility: visible;
       z-index: 6;
+      transition: transform 0.65s cubic-bezier(.34, 1.4, .64, 1), opacity 0.25s ease;
     }
 
     .letter h3 {
@@ -654,15 +708,17 @@
     /* Flippable Cards */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
     .flip-card {
       background: transparent;
-      height: 165px;
+      height: 158px;
       perspective: 1000px;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .flip-inner {
@@ -683,7 +739,7 @@
       inset: 0;
       backface-visibility: hidden;
       border-radius: 24px;
-      padding: 20px 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -720,8 +776,8 @@
     }
 
     .wish-jar {
-      width: 160px;
-      height: 195px;
+      width: 142px;
+      height: 174px;
       background: rgba(224, 242, 254, 0.72);
       border: 4px solid #FFFFFF;
       border-radius: 26px 26px 46px 46px;
@@ -735,6 +791,8 @@
       cursor: pointer;
       box-shadow: 0 0 32px rgba(56, 189, 248, 0.35), inset 0 0 24px rgba(255, 255, 255, 0.8);
       transition: transform 0.2s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .wish-jar:hover {
@@ -765,11 +823,13 @@
       background: var(--baby-blue-50);
       border: 2px dashed var(--baby-blue-300);
       border-radius: 20px;
-      padding: 16px 22px;
+      padding: 14px;
       max-width: 520px;
       width: 100%;
       font-weight: 700;
       color: var(--navy-text);
+      font-size: 0.94rem;
+      line-height: 1.45;
       min-height: 58px;
       display: flex;
       align-items: center;
@@ -777,8 +837,8 @@
     }
 
     .wish-form {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
       justify-content: center;
       width: 100%;
@@ -787,12 +847,15 @@
 
     .wish-input {
       flex: 1;
-      min-width: 210px;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
       padding: 11px 16px;
       border-radius: 999px;
       border: 2px solid var(--baby-blue-200);
       font-family: 'Quicksand', sans-serif;
       font-weight: 600;
+      font-size: 1rem;
       color: var(--navy-text);
       outline: none;
       background: #FFFFFF;
@@ -807,19 +870,25 @@
       text-align: center;
       color: var(--navy-text);
       font-weight: 700;
-      padding: 10px 0 28px;
+      font-size: 0.9rem;
+      padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
       opacity: 0.85;
     }
 
     .music-player {
       position: fixed;
       z-index: 80;
-      top: 82px;
-      right: max(16px, calc((100vw - 960px) / 2 + 16px));
-      width: min(420px, calc(100vw - 32px));
-      padding: 12px;
+      top: calc(env(safe-area-inset-top, 0px) + 100px);
+      left: 12px;
+      right: 12px;
+      width: auto;
+      max-height: calc(100vh - 112px);
+      max-height: calc(100dvh - 112px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px;
       border: 2px solid var(--baby-blue-200);
-      border-radius: 22px;
+      border-radius: 18px;
       background: rgba(255, 255, 255, 0.96);
       box-shadow: 0 20px 50px rgba(12, 74, 110, 0.22);
       backdrop-filter: blur(12px);
@@ -828,8 +897,12 @@
     .music-player[hidden] { display: none; }
     .music-player video {
       display: block;
-      width: 100%;
-      max-height: min(56vh, 360px);
+      width: auto;
+      max-width: 100%;
+      max-height: 48vh;
+      max-height: 48dvh;
+      margin: 0 auto;
+      object-fit: contain;
       border-radius: 14px;
       background: #0c4a6e;
     }
@@ -857,165 +930,164 @@
       background: var(--baby-blue-100);
       color: var(--navy-text);
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-size: 1.2rem;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Phone-first layout */
-    @media (max-width: 640px) {
-      html { scroll-padding-top: 104px; }
-
-      .top-bar {
-        top: max(8px, env(safe-area-inset-top));
-        width: calc(100% - 20px);
-        padding: 0;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 8px;
-      }
-
-      .brand-pill {
-        justify-self: start;
-        padding: 6px 12px;
-        font-size: 0.82rem;
-        border-width: 1px;
-      }
-
-      .top-bar > div:last-child {
-        grid-column: 1 / -1;
-        width: 100%;
-        display: grid !important;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 8px !important;
-      }
-
-      .top-bar .btn-pill {
-        min-width: 0;
-        min-height: 44px;
-        justify-content: center;
-        padding: 8px 10px;
-        font-size: clamp(0.76rem, 3.5vw, 0.9rem);
-        white-space: nowrap;
-      }
-
-      main {
-        width: 100%;
-        padding: 18px 12px 48px;
-        gap: 22px;
-      }
-
-      .hero {
-        padding: 28px 16px 24px;
-        border-width: 2px;
-        border-radius: 26px;
-      }
-
-      .hero-badge {
-        max-width: 100%;
-        padding: 6px 10px;
-        margin-bottom: 12px;
-        font-size: 0.76rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.15rem, 10vw, 3.6rem);
-        line-height: 1.04;
-        margin-bottom: 10px;
-      }
-
-      .hero p {
-        margin-bottom: 18px;
-        font-size: 1rem;
-        line-height: 1.55;
-      }
-
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-
-      .hero-actions .btn-pill,
-      .section-card .btn-pill {
-        min-height: 46px;
-        justify-content: center;
-      }
-
-      .section-card {
-        padding: 26px 15px;
-        border-width: 2px;
-        border-radius: 25px;
-      }
-
-      .section-title {
-        font-size: clamp(1.45rem, 7vw, 1.9rem);
-        line-height: 1.15;
-      }
-
-      .section-sub {
-        margin-bottom: 18px;
-        font-size: 0.94rem;
-        line-height: 1.45;
-      }
-
-      .cake-stage { padding: 18px 0 6px; }
-      .cake { transform: scale(.92); transform-origin: center top; margin-bottom: -12px; }
-      .candles { gap: 18px; }
-
-      .envelope-wrap { width: 100%; }
-      .envelope {
-        width: min(340px, 100%);
-        height: 218px;
-      }
-      .env-flap {
-        border-left-width: min(170px, calc((100vw - 54px) / 2));
-        border-right-width: min(170px, calc((100vw - 54px) / 2));
-      }
-      .letter {
-        left: 10px;
-        right: 10px;
-        height: 188px;
-        padding: 14px;
-      }
-      .envelope.open .letter { transform: translateY(-96px); }
-
-      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
-      .flip-card { height: 158px; }
-      .flip-face { padding: 16px; }
-
-      .wish-jar { width: 142px; height: 174px; }
-      .wish-display { padding: 14px; font-size: 0.94rem; line-height: 1.45; }
-      .wish-form { display: grid; grid-template-columns: 1fr; }
-      .wish-input { width: 100%; min-width: 0; min-height: 46px; }
-
-      .music-player {
-        top: calc(env(safe-area-inset-top, 0px) + 100px);
-        left: 12px;
-        right: 12px;
-        width: auto;
-        max-height: calc(100vh - 112px);
-        max-height: calc(100dvh - 112px);
-        overflow-y: auto;
-        padding: 10px;
-        border-radius: 18px;
-      }
-
-      .music-player video {
-        max-height: 48vh;
-        max-height: 48dvh;
-        object-fit: contain;
-      }
-
-      footer { padding: 8px 16px 24px; font-size: 0.9rem; }
-    }
-
+    /* Small phones (<= 360px) */
     @media (max-width: 360px) {
       .top-bar .btn-pill { font-size: 0.72rem; padding-inline: 7px; }
       .hero { padding-inline: 12px; }
       .section-card { padding-inline: 12px; }
+      .env-flap {
+        border-left-width: min(170px, calc((100vw - 52px) / 2));
+        border-right-width: min(170px, calc((100vw - 52px) / 2));
+      }
+      .letter { height: 200px; padding: 12px; }
       .cake { transform: scale(.84); margin-bottom: -22px; }
+    }
+
+    /* Tablet & desktop (mobile-first overrides) */
+    @media (min-width: 641px) {
+      html { scroll-padding-top: 0; }
+
+      .top-bar {
+        top: 14px;
+        max-width: 960px;
+        width: auto;
+        padding: 0 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand-pill {
+        justify-self: auto;
+        padding: 8px 18px;
+        font-size: 0.95rem;
+        border-width: 2px;
+      }
+
+      .top-actions {
+        grid-column: auto;
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .top-bar .btn-pill {
+        min-width: auto;
+        min-height: 0;
+        padding: 9px 18px;
+        font-size: 0.92rem;
+        white-space: normal;
+      }
+
+      main {
+        max-width: 960px;
+        padding: 20px 18px 80px;
+        gap: 48px;
+      }
+
+      .hero {
+        padding: 44px 24px 36px;
+        border-width: 3px;
+        border-radius: 36px;
+      }
+
+      .hero-badge {
+        max-width: none;
+        padding: 6px 16px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 6vw, 4.1rem);
+        line-height: 1.12;
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        margin-bottom: 24px;
+        font-size: 1.1rem;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero-actions .btn-pill,
+      .section-card .btn-pill {
+        min-height: 0;
+      }
+
+      .section-card {
+        padding: 36px 24px;
+        border-width: 3px;
+        border-radius: 32px;
+      }
+
+      .section-title {
+        font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+        line-height: normal;
+      }
+
+      .section-sub {
+        margin-bottom: 26px;
+        font-size: 1rem;
+        line-height: normal;
+      }
+
+      .cake-stage { padding: 26px 0 12px; }
+      .cake { transform: none; margin-bottom: 0; }
+      .candles { gap: 22px; }
+
+      .envelope { width: min(380px, 92vw); height: 230px; }
+      .env-flap {
+        border-left-width: calc(min(380px, 92vw) / 2);
+        border-right-width: calc(min(380px, 92vw) / 2);
+      }
+      .envelope-wrap.open { margin-top: 140px; }
+      .letter { left: 16px; right: 16px; height: 196px; padding: 18px 20px; }
+      .envelope.open .letter { transform: translateY(-108px); }
+
+      .cards-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+      .flip-card { height: 165px; }
+      .flip-face { padding: 20px 16px; }
+
+      .wish-jar { width: 160px; height: 195px; }
+      .wish-display { padding: 16px 22px; font-size: 1rem; line-height: normal; }
+      .wish-form { display: flex; flex-wrap: wrap; gap: 10px; }
+      .wish-input { width: auto; min-width: 210px; min-height: 0; }
+
+      .music-player {
+        top: 82px;
+        left: auto;
+        right: max(16px, calc((100vw - 960px) / 2 + 16px));
+        width: min(420px, calc(100vw - 32px));
+        max-height: none;
+        overflow-y: visible;
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      .music-player video {
+        max-height: min(56vh, 360px);
+      }
+
+      .music-close { width: 34px; height: 34px; font-size: 1.2rem; }
+
+      footer { padding: 10px 0 28px; font-size: 1rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1043,7 +1115,7 @@
   <!-- Top Controls -->
   <div class="top-bar">
     <div class="brand-pill">🩵 For SOLITA</div>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <div class="top-actions">
       <button class="btn-pill btn-soft" id="confetti-btn">🎉 More Confetti</button>
       <button class="btn-pill" id="music-btn" type="button" aria-controls="music-player" aria-expanded="false">🎵 That Should Be Me</button>
     </div>
@@ -1353,9 +1425,11 @@
 
     // ---------- Envelope ----------
     const envelope = document.getElementById('envelope');
+    const envelopeWrap = envelope.closest('.envelope-wrap');
     envelope.addEventListener('click', () => {
-      envelope.classList.toggle('open');
-      if (envelope.classList.contains('open')) launchConfetti(35);
+      const isOpen = envelope.classList.toggle('open');
+      envelopeWrap.classList.toggle('open', isOpen);
+      if (isOpen) launchConfetti(35);
     });
 
     // ---------- Flippable Cards ----------
