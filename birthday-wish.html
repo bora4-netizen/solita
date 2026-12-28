@@ -224,7 +224,7 @@
       grid-column: 1 / -1;
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
       gap: 8px;
     }
 
@@ -273,7 +273,9 @@
       justify-content: center;
       padding: 8px 10px;
       font-size: clamp(0.76rem, 3.5vw, 0.9rem);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
 
     /* Main Container */
@@ -912,8 +914,8 @@
       left: 12px;
       right: 12px;
       width: auto;
-      max-height: calc(100vh - 112px);
-      max-height: calc(100dvh - 112px);
+      max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 124px);
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 124px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 10px;
@@ -925,16 +927,13 @@
     }
 
     .music-player[hidden] { display: none; }
-    .music-player video {
+    .music-player audio {
       display: block;
-      width: auto;
+      width: 100%;
       max-width: 100%;
-      max-height: 48vh;
-      max-height: 48dvh;
+      height: 48px;
       margin: 0 auto;
-      object-fit: contain;
       border-radius: 14px;
-      background: #0c4a6e;
     }
 
     .music-status {
@@ -1111,8 +1110,8 @@
         border-radius: 22px;
       }
 
-      .music-player video {
-        max-height: min(56vh, 360px);
+      .music-player audio {
+        height: 48px;
       }
 
       .music-close { width: 34px; height: 34px; font-size: 1.2rem; }
@@ -1152,15 +1151,15 @@
     </div>
   </div>
 
-  <section class="music-player" id="music-player" role="dialog" aria-label="That Should Be Me video player" data-i18n-aria-label="musicDialogLabel" hidden>
+  <section class="music-player" id="music-player" role="dialog" aria-label="Birthday song audio player" data-i18n-aria-label="musicDialogLabel" hidden>
     <div class="music-player-head">
       <span data-i18n="musicHeading">🎵 Sweet Birthday Song</span>
       <button class="music-close" id="music-close" type="button" aria-label="Close music player" data-i18n-aria-label="musicCloseLabel">×</button>
     </div>
-    <video id="music-video" controls playsinline webkit-playsinline preload="metadata">
-      <source src="that-should-be-me-mobile.mp4" type="video/mp4" />
-      <span data-i18n="videoUnsupported">Your browser does not support this video.</span>
-    </video>
+    <audio id="music-audio" controls preload="metadata">
+      <source src="birthday-song.m4a" type="audio/mp4" />
+      <span data-i18n="audioUnsupported">Your browser does not support audio playback.</span>
+    </audio>
     <p class="music-status" id="music-status" aria-live="polite"></p>
   </section>
 
@@ -1330,9 +1329,9 @@
         musicPlay: '🎵 Play Sweet Song',
         musicPause: '🎵 Pause Sweet Song',
         musicHeading: '🎵 Sweet Birthday Song',
-        musicDialogLabel: 'That Should Be Me video player',
+        musicDialogLabel: 'Birthday song audio player',
         musicCloseLabel: 'Close music player',
-        videoUnsupported: 'Your browser does not support this video.',
+        audioUnsupported: 'Your browser does not support audio playback.',
         heroBadge: '☁️ Special Baby Blue Birthday Edition ☁️',
         heroTitle: 'Happy Birthday,',
         solita: 'SOLITA!',
@@ -1372,8 +1371,8 @@
         wishAdded: 'Added your wish: “{wish}” 🩵',
         footer: 'Made with 🩵 & sparkles specially for',
         footerName: 'SOLITA',
-        musicHelp: 'Tap the play control on the video to start the song.',
-        videoError: 'The video file could not load. Make sure that-should-be-me-mobile.mp4 is included with the website when you publish it.'
+        musicHelp: 'Tap the audio play control to start the song.',
+        audioError: 'The audio file could not load. Make sure birthday-song.m4a is included with the website when you publish it.'
       },
       km: {
         pageTitle: 'រីករាយថ្ងៃកំណើត SOLITA! 🩵✨',
@@ -1385,9 +1384,9 @@
         musicPlay: '🎵 ចាក់បទចម្រៀងផ្អែម',
         musicPause: '🎵 ផ្អាកបទចម្រៀង',
         musicHeading: '🎵 បទចម្រៀងថ្ងៃកំណើត',
-        musicDialogLabel: 'កម្មវិធីចាក់វីដេអូចម្រៀងថ្ងៃកំណើត',
+        musicDialogLabel: 'កម្មវិធីចាក់សំឡេងបទចម្រៀងថ្ងៃកំណើត',
         musicCloseLabel: 'បិទកម្មវិធីចាក់ចម្រៀង',
-        videoUnsupported: 'កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រវីដេអូនេះទេ។',
+        audioUnsupported: 'កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់សំឡេងទេ។',
         heroBadge: '☁️ កំណែថ្ងៃកំណើតពណ៌ខៀវស្រទន់ ☁️',
         heroTitle: 'រីករាយថ្ងៃកំណើត',
         solita: 'SOLITA!',
@@ -1427,8 +1426,8 @@
         wishAdded: 'បានបន្ថែមពាក្យជូនពររបស់អ្នក៖ “{wish}” 🩵',
         footer: 'រៀបចំដោយក្តីស្រឡាញ់ 🩵 និងផ្កាភ្លើង ជាពិសេសសម្រាប់',
         footerName: 'SOLITA',
-        musicHelp: 'ប៉ះប៊ូតុងចាក់នៅលើវីដេអូ ដើម្បីចាប់ផ្តើមចម្រៀង។',
-        videoError: 'មិនអាចផ្ទុកវីដេអូបានទេ។ សូមប្រាកដថាឯកសារ that-should-be-me-mobile.mp4 ត្រូវបានដាក់ជាមួយគេហទំព័រនៅពេលបោះពុម្ពផ្សាយ។'
+        musicHelp: 'ប៉ះប៊ូតុងចាក់សំឡេង ដើម្បីចាប់ផ្តើមបទចម្រៀង។',
+        audioError: 'មិនអាចផ្ទុកឯកសារសំឡេងបានទេ។ សូមប្រាកដថាឯកសារ birthday-song.m4a ត្រូវបានដាក់ជាមួយគេហទំព័រ។'
       }
     };
 
@@ -1702,7 +1701,7 @@
     // ---------- Inline birthday song player ----------
     const musicButton = document.getElementById('music-btn');
     const musicPlayer = document.getElementById('music-player');
-    const musicVideo = document.getElementById('music-video');
+    const musicAudio = document.getElementById('music-audio');
     const musicStatus = document.getElementById('music-status');
     let musicStatusKey = '';
     function renderMusicStatus() {
@@ -1712,15 +1711,15 @@
 
     function renderMusicButton() {
       if (!musicButton) return;
-      const key = !musicVideo.paused && !musicVideo.ended ? 'musicPause' : 'musicPlay';
+      const key = !musicAudio.paused && !musicAudio.ended ? 'musicPause' : 'musicPlay';
       musicButton.textContent = translations[currentLanguage][key];
     }
-    musicVideo.addEventListener('play', renderMusicButton);
-    musicVideo.addEventListener('pause', renderMusicButton);
-    musicVideo.addEventListener('ended', renderMusicButton);
+    musicAudio.addEventListener('play', renderMusicButton);
+    musicAudio.addEventListener('pause', renderMusicButton);
+    musicAudio.addEventListener('ended', renderMusicButton);
 
     function closeMusicPlayer() {
-      musicVideo.pause();
+      musicAudio.pause();
       musicPlayer.hidden = true;
       renderMusicButton();
       musicButton.setAttribute('aria-expanded', 'false');
@@ -1728,11 +1727,11 @@
     }
 
     musicButton.addEventListener('click', async () => {
-      if (!musicPlayer.hidden && !musicVideo.paused) { musicVideo.pause(); renderMusicButton(); return; }
+      if (!musicPlayer.hidden && !musicAudio.paused) { musicAudio.pause(); renderMusicButton(); return; }
       musicPlayer.hidden = false;
       musicButton.setAttribute('aria-expanded', 'true');
       try {
-        await musicVideo.play();
+        await musicAudio.play();
         musicStatusKey = '';
         renderMusicStatus();
       } catch (_) {
@@ -1741,8 +1740,8 @@
       }
     });
 
-    musicVideo.addEventListener('error', () => {
-      musicStatusKey = 'videoError';
+    musicAudio.addEventListener('error', () => {
+      musicStatusKey = 'audioError';
       renderMusicStatus();
     });
 
